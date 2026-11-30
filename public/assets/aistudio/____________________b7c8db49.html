@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>راهنمای ساخت اپلیکیشن Study Space</title>
+<style>
+:root{
+  --bg:#f2f8ff; --surface:#ffffff; --surface-soft:#eaf4ff;
+  --blue:#75b9ef; --blue-dark:#2879b9; --blue-pale:#d9edff;
+  --text:#18334b; --muted:#668098; --border:#d8e9f8;
+  --shadow:0 12px 34px rgba(67,129,180,.10);
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:linear-gradient(180deg,#eaf5ff 0%,#f7fbff 360px,var(--bg) 100%);
+  color:var(--text); font-family:Tahoma,"Segoe UI",sans-serif; line-height:1.9;
+}
+.wrap{width:min(900px,calc(100% - 32px));margin:42px auto 64px}
+.hero{
+  position:relative;overflow:hidden;background:linear-gradient(135deg,#d9efff,#eef7ff 65%,#e5f2ff);
+  border:1px solid #cfe6fa;border-radius:28px;padding:34px 30px;box-shadow:var(--shadow);margin-bottom:22px;
+}
+.hero:after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:rgba(117,185,239,.16);left:-60px;top:-90px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:#fff9;color:var(--blue-dark);border:1px solid #c9e4f8;border-radius:99px;padding:4px 12px;font-size:12px;font-weight:700}
+h1{font-size:clamp(25px,5vw,38px);line-height:1.5;margin:14px 0 6px;position:relative;z-index:1}
+.subtitle{color:var(--muted);margin:0;position:relative;z-index:1}
+.note{background:#fff;border:1px solid var(--border);border-radius:18px;padding:15px 18px;margin:18px 0 24px;color:var(--muted);font-size:14px}
+.step{
+  background:var(--surface);border:1px solid var(--border);border-radius:20px;
+  padding:22px;margin:15px 0;box-shadow:0 5px 18px rgba(67,129,180,.055);
+}
+.step-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.num{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;border-radius:12px;background:var(--blue-pale);color:var(--blue-dark);font-weight:800}
+h2{font-size:18px;margin:0}
+p{margin:8px 0}
+.code-wrap{position:relative;margin:12px 0 4px}
+pre{
+  direction:ltr;text-align:left;white-space:pre;overflow:auto;margin:0;
+  background:#f1f7fd;border:1px solid #dcecf9;border-radius:14px;padding:17px 16px;
+  color:#24445e;font:13px/1.8 Consolas,"Courier New",monospace;tab-size:2;
+}
+.copy{
+  position:absolute;top:9px;right:9px;border:1px solid #c9e2f6;background:#fff;
+  color:var(--blue-dark);border-radius:9px;padding:5px 10px;font:12px Tahoma,sans-serif;cursor:pointer;
+}
+.copy:hover{background:#e8f4ff}
+.hint{font-size:13px;color:var(--muted)}
+.file-card{display:flex;align-items:center;gap:13px;background:linear-gradient(135deg,#e8f5ff,#f8fbff);border:1px solid var(--border);border-radius:16px;padding:16px;margin-top:12px}
+.file-icon{width:42px;height:42px;border-radius:13px;background:#d5ebff;display:grid;place-items:center;color:var(--blue-dark);font-weight:bold}
+.file-name{font-weight:700;direction:ltr;text-align:left}
+.checklist{list-style:none;padding:0;margin:10px 0}
+.checklist li{padding:7px 0;border-bottom:1px dashed #e1edf7}
+.checklist li:last-child{border:0}
+.checklist li:before{content:"✓";display:inline-grid;place-items:center;width:21px;height:21px;margin-left:9px;border-radius:7px;background:#e1f2ff;color:#2879b9;font-weight:bold}
+.footer{text-align:center;color:var(--muted);font-size:12px;margin-top:25px}
+@media(max-width:600px){.wrap{margin:18px auto 40px}.hero{padding:25px 20px;border-radius:22px}.step{padding:17px}.step-head{align-items:flex-start}pre{font-size:12px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <span class="eyebrow">راهنمای دسکتاپ ویندوز</span>
+    <h1>ساخت اپلیکیشن Study Space</h1>
+    <p class="subtitle">راهنمای مرحله‌به‌مرحله تبدیل پروژه به برنامه ویندوز و ساخت فایل نصب EXE</p>
+  </header>
+
+  <div class="note">پیش‌نیاز: فایل ZIP پروژه را استخراج کن و مطمئن شو داخل پوشه پروژه، فایل <b>package.json</b> وجود دارد. مسیر نمونه زیر را در صورت نیاز با مسیر واقعی پروژه خودت جایگزین کن.</div>
+
+  <section class="step">
+    <div class="step-head"><span class="num">۱</span><h2>ورود به پوشه پروژه</h2></div>
+    <div class="code-wrap"><button class="copy">کپی</button><pre>cd /d "C:\Users\Computer Ak\Downloads\میز-مطالعه-(study-space)"</pre></div>
+  </section>
+
+  <section class="step">
+    <div class="step-head"><span class="num">۲</span><h2>نصب وابستگی‌های پروژه</h2></div>
+    <div class="code-wrap"><button class="copy">کپی</button><pre>npm install -D esbuild@^0.28.0</pre></div>
+    <div class="code-wrap"><button class="copy">کپی</button><pre>npm install</pre></div>
+  </section>
+
+  <section class="step">
+    <div class="step-head"><span class="num">۳</span><h2>نصب ابزارهای Electron</h2></div>
+    <div class="code-wrap"><button class="copy">کپی</button><pre>npm install --save-dev electron electron-builder concurrently wait-on</pre></div>
+  </section>
+
+  <section class="step">
+    <div class="step-head"><span class="num">۴</span><h2>ساخت پوشه Electron</h2></div>
+    <div class="code-wrap"><button class="copy">کپی</button><pre>mkdir electron</pre></div>
+  </section>
+
+  <section class="step">
+    <div class="step-head"><span class="num">۵</span><h2>ساخت فایل اصلی Electron</h2></div>
+    <p>این دستور را اجرا کن تا فایل در Notepad باز شود:</p>
+    <div class="code-wrap"><button class="copy">کپی</button><pre>notepad electron\main.cjs</pre></div>
+    <p class="hint">محتوای فایل را با کد زیر جایگزین کن، سپس با Ctrl + S ذخیره کن و Notepad را ببند.</p>
+    <div class="code-wrap"><button class="copy">کپی کد</button><pre>const { app, BrowserWindow } = require('electron');
+const path = require('path');
+
+function createWindow() {
+  const win = new BrowserWindow({
+    width: 1440,
+    height: 900,
+    minWidth: 900,
+    minHeight: 650,
+    title: 'Study Space',
+    backgroundColor: '#09090b',
+    autoHideMenuBar: true,
+    webPreferences: {
+      nodeIntegration: false,
+      contextIsolation: true,
+      sandbox: true
+    }
+  });
+
+  if (app.isPackaged) {
+    win.loadFile(path.join(__dirname, '../dist/index.html'));
+  } else {
+    win.loadURL('http://localhost:3000');
+  }
+}
+
+app.whenReady().then(() => {
+  createWindow();
+
+  app.on('activate', () => {
+    if (BrowserWindow.getAllWindows().length === 0) {
+      createWindow();
+    }
+  });
+});
+
+app.on('window-all-closed', () => {
+  if (process.platform !== 'darwin') app.quit();
+});</pre></div>
+  </section>
+
+  <section class="step">
+    <div class="step-head"><span class="num">۶</span><h2>تنظیم package.json از طریق CMD</h2></div>
+    <p>دستورها را یکی‌یکی و به همین ترتیب اجرا کن:</p>
+    <div class="code-wrap"><button class="copy">کپی</button><pre>npm pkg set main="electron/main.cjs"</pre></div>
+    <div class="code-wrap"><button class="copy">کپی</button><pre>npm pkg set "scripts.app:dev=concurrently -k npm:dev npm:electron-dev"</pre></div>
+    <div class="code-wrap"><button class="copy">کپی</button><pre>npm pkg set "scripts.electron-dev=node electron/dev.cjs"</pre></div>
+    <div class="code-wrap"><button class="copy">کپی</button><pre>npm pkg set "scripts.app:build=npm run build && electron-builder --win nsis"</pre></div>
+    <div class="code-wrap"><button class="copy">کپی</button><pre>npm pkg set "build.appId=com.studyspace.desktop"</pre></div>
+    <div class="code-wrap"><button class="copy">کپی</button><pre>npm pkg set "build.productName=Study Space"</pre></div>
+    <div class="code-wrap"><button class="copy">کپی</button><pre>npm pkg set "build.directories.output=release"</pre></div>
+    <div class="code-wrap"><button class="copy">کپی</button><pre>npm pkg set "build.files[0]=dist/**/*"</pre></div>
+    <div class="code-wrap"><button class="copy">کپی</button><pre>npm pkg set "build.files[1]=electron/**/*"</pre></div>
+    <div class="code-wrap"><button class="copy">کپی</button><pre>npm pkg set "build.win.target[0]=nsis"</pre></div>
+    <div class="code-wrap"><button class="copy">کپی</button><pre>npm pkg set "build.nsis.oneClick=false"</pre></div>
+    <div class="code-wrap"><button class="copy">کپی</button><pre>npm pkg set "build.nsis.allowToChangeInstallationDirectory=true"</pre></div>
+  </section>
+
+  <section class="step">
+    <div class="step-head"><span class="num">۷</span><h2>تنظیم Vite</h2></div>
+    <div class="code-wrap"><button class="copy">کپی</button><pre>notepad vite.config.ts</pre></div>
+    <p>داخل شیء اصلی تنظیمات، بلافاصله بعد از <b>return {</b> این خط را اضافه کن:</p>
+    <div class="code-wrap"><button class="copy">کپی</button><pre>base: './',</pre></div>
+    <p class="hint">نمونه: این خط باید کنار plugins قرار بگیرد. سپس Ctrl + S بزن و فایل را ببند.</p>
+    <div class="code-wrap"><button class="copy">کپی</button><pre>return {
+  base: './',
+  plugins: [react(), tailwindcss()],</pre></div>
+  </section>
+
+  <section class="step">
+    <div class="step-head"><span class="num">۸</span><h2>ساخت فایل اجرای توسعه Electron</h2></div>
+    <div class="code-wrap"><button class="copy">کپی</button><pre>notepad electron\dev.cjs</pre></div>
+    <p class="hint">کد زیر را در فایل قرار بده، با Ctrl + S ذخیره کن و ببند.</p>
+    <div class="code-wrap"><button class="copy">کپی کد</button><pre>const { spawn } = require('node:child_process');
+const electronPath = require('electron');
+const waitOn = require('wait-on');
+
+waitOn({ resources: ['http://127.0.0.1:3000'] })
+  .then(() => {
+    const child = spawn(electronPath, ['.'], {
+      stdio: 'inherit'
+    });
+
+    child.on('exit', code => {
+      process.exit(code ?? 0);
+    });
+
+    child.on('error', error => {
+      console.error('Could not start Electron:', error);
+      process.exit(1);
+    });
+  })
+  .catch(error => {
+    console.error('Vite server did not become ready:', error);
+    process.exit(1);
+  });</pre></div>
+  </section>
+
+  <section class="step">
+    <div class="step-head"><span class="num">۹</span><h2>ساخت نسخه نهایی و فایل نصب</h2></div>
+    <p>ابتدا مطمئن شو سرور توسعه Vite در حال اجرا نیست، سپس این دستورها را اجرا کن:</p>
+    <div class="code-wrap"><button class="copy">کپی</button><pre>npm run build</pre></div>
+    <div class="code-wrap"><button class="copy">کپی</button><pre>npm run app:build</pre></div>
+    <p class="hint">تا پایان فرایند بسته‌بندی صبر کن. در صورت موفقیت، پوشه release ساخته می‌شود.</p>
+  </section>
+
+  <section class="step">
+    <div class="step-head"><span class="num">۱۰</span><h2>پیدا کردن فایل نصب</h2></div>
+    <div class="file-card">
+      <div class="file-icon">EXE</div>
+      <div>
+        <div class="file-name">Study Space Setup 0.0.0.exe</div>
+        <div class="hint">فایل نصب ویندوز داخل پوشه release</div>
+      </div>
+    </div>
+    <p>روی فایل نصب دوبار کلیک کن و مراحل نصب را انجام بده.</p>
+  </section>
+
+  <section class="step">
+    <div class="step-head"><span class="num">✓</span><h2>چک‌لیست نهایی</h2></div>
+    <ul class="checklist">
+      <li>استخراج ZIP پروژه</li>
+      <li>نصب وابستگی‌ها و Electron</li>
+      <li>ساخت فایل‌های electron</li>
+      <li>تنظیم package.json</li>
+      <li>اضافه کردن base: './' به Vite</li>
+      <li>اجرای npm run build</li>
+      <li>اجرای npm run app:build</li>
+      <li>اجرای فایل نصب از پوشه release</li>
+    </ul>
+  </section>
+
+  <div class="note"><b>یادآوری:</b> این راهنما بر اساس ساختار نسخه قبلی پروژه تنظیم شده است. اگر ZIP جدید ساختار یا وابستگی‌های متفاوتی داشته باشد، ممکن است لازم باشد بعضی مراحل با آن هماهنگ شوند. اگر برنامه از کلید API گوگل استفاده می‌کند، پیش از انتشار عمومی، نگهداری امن کلید API را بررسی کن.</div>
+  <footer class="footer">Study Space · راهنمای ساخت نسخه دسکتاپ ویندوز</footer>
+</main>
+<script>
+document.querySelectorAll('.copy').forEach(button=>{
+  button.addEventListener('click',async()=>{
+    const text=button.parentElement.querySelector('pre').innerText;
+    try{
+      await navigator.clipboard.writeText(text);
+      const old=button.textContent;
+      button.textContent='کپی شد ✓';
+      setTimeout(()=>button.textContent=old,1300);
+    }catch(e){
+      const area=document.createElement('textarea');
+      area.value=text;document.body.appendChild(area);area.select();
+      document.execCommand('copy');area.remove();
+      button.textContent='کپی شد ✓';
+      setTimeout(()=>button.textContent='کپی',1300);
+    }
+  });
+});
+</script>
+</body>
+</html>

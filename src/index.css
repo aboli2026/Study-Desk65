@@ -1,0 +1,1117 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Vazirmatn', 'Vazir', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+  --font-vazir: 'Vazirmatn', 'Vazir', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --shadow-2xs: 0 1px 3px 0 rgba(0, 0, 0, 0.04);
+  --shadow-xs: 0 2px 6px -1px rgba(0, 0, 0, 0.07), 0 1px 3px 0 rgba(0, 0, 0, 0.04);
+  --shadow-sm: 0 3px 10px -1px rgba(0, 0, 0, 0.08), 0 1px 4px 0 rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 6px 20px -2px rgba(0, 0, 0, 0.09), 0 2px 7px -1px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 12px 30px -4px rgba(0, 0, 0, 0.11), 0 4px 12px -2px rgba(0, 0, 0, 0.06);
+  --shadow-xl: 0 18px 40px -4px rgba(0, 0, 0, 0.14), 0 6px 16px -2px rgba(0, 0, 0, 0.07);
+  --shadow-2xl: 0 24px 54px -6px rgba(0, 0, 0, 0.18), 0 10px 22px -3px rgba(0, 0, 0, 0.09);
+}
+
+:root {
+  font-family: 'Vazirmatn', 'Vazir', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  font-family: 'Vazirmatn', 'Vazir', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
+}
+
+button, input, textarea, select, optgroup {
+  font-family: inherit;
+}
+
+[contenteditable]:empty:before {
+  content: attr(data-placeholder);
+  color: #9ca3af;
+  pointer-events: none;
+}
+
+.dark [contenteditable]:empty:before {
+  color: #525252;
+}
+
+/* ==========================================================================
+   iOS Jelly & Spring Physics Engine (GPU-Accelerated for Budget Devices)
+   ========================================================================== */
+:root {
+  --ios-spring-jelly: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --ios-spring-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ios-spring-smooth: cubic-bezier(0.32, 0.72, 0, 1);
+  --ios-spring-press: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* 0. Instant Click & Tap Response (حذف تاخیر کلیک روی دکمه‌ها و کارت‌ها) */
+button,
+[role="button"],
+a,
+.ios-spring-btn,
+.ios-spring-tool,
+.ios-spring-card {
+  touch-action: manipulation;
+}
+
+/* 1. Tactile iOS Spring Button (دکمه‌های تعاملی فنری با سایه مشخص، تفکیک کامل و فیزیک جهشی اپل) */
+.ios-spring-btn {
+  -webkit-tap-highlight-color: transparent;
+  backface-visibility: hidden;
+  box-shadow: 0 2px 7px -1px rgba(0, 0, 0, 0.08), 0 1px 3px 0 rgba(0, 0, 0, 0.04);
+  transition: transform 0.20s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.18s ease,
+              background-color 0.12s ease,
+              color 0.12s ease,
+              border-color 0.12s ease;
+}
+
+.ios-spring-btn:hover:not(:disabled) {
+  transform: scale(1.04) translateZ(0);
+  box-shadow: 0 6px 18px -2px rgba(0, 0, 0, 0.13), 0 2px 6px -1px rgba(0, 0, 0, 0.06);
+}
+
+.ios-spring-btn:active:not(:disabled) {
+  transform: scale(0.93) translateZ(0);
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.08);
+  transition: transform 0.06s ease;
+}
+
+/* Primary Dark Buttons (دکمه‌های تیره تعاملی با سایه عمیق‌تر) */
+.ios-spring-btn.bg-neutral-900,
+.ios-spring-btn[class*="bg-neutral-900"],
+.ios-spring-btn.bg-black,
+.ios-spring-btn[class*="bg-black"] {
+  box-shadow: 0 4px 14px -1px rgba(0, 0, 0, 0.24), 0 2px 5px -1px rgba(0, 0, 0, 0.14) !important;
+}
+
+.ios-spring-btn.bg-neutral-900:hover:not(:disabled),
+.ios-spring-btn[class*="bg-neutral-900"]:hover:not(:disabled),
+.ios-spring-btn.bg-black:hover:not(:disabled),
+.ios-spring-btn[class*="bg-black"]:hover:not(:disabled) {
+  box-shadow: 0 8px 24px -2px rgba(0, 0, 0, 0.32), 0 3px 8px -1px rgba(0, 0, 0, 0.18) !important;
+}
+
+/* Primary Accent Buttons (دکمه‌های رنگی تعاملی مثل رز و هشدار) */
+.ios-spring-btn.bg-rose-600,
+.ios-spring-btn[class*="bg-rose-600"] {
+  box-shadow: 0 4px 14px -1px rgba(225, 29, 72, 0.35), 0 2px 5px -1px rgba(225, 29, 72, 0.18) !important;
+}
+
+.ios-spring-btn.bg-rose-600:hover:not(:disabled),
+.ios-spring-btn[class*="bg-rose-600"]:hover:not(:disabled) {
+  box-shadow: 0 8px 22px -2px rgba(225, 29, 72, 0.45), 0 3px 8px -1px rgba(225, 29, 72, 0.22) !important;
+}
+
+/* 2. Tool Capsule Item (دکمه‌های کپسول ابزار با جهش لمسی اپل بدون افت فریم) */
+.ios-spring-tool {
+  -webkit-tap-highlight-color: transparent;
+  backface-visibility: hidden;
+  transition: transform 0.20s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.18s ease,
+              background-color 0.12s ease,
+              color 0.12s ease;
+}
+
+.ios-spring-tool:hover:not(:disabled) {
+  transform: scale(1.06) translateZ(0);
+  box-shadow: 0 4px 14px -1px rgba(0, 0, 0, 0.13), 0 1px 4px -1px rgba(0, 0, 0, 0.07);
+}
+
+.ios-spring-tool:active:not(:disabled) {
+  transform: scale(0.90) translateZ(0);
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.08);
+  transition: transform 0.06s ease;
+}
+
+/* 3. Card Spring (کارت‌های تعاملی با فونت شارپ، بدون بلور با ترنزیشن نرم) */
+.ios-spring-card {
+  -webkit-tap-highlight-color: transparent;
+  box-shadow: 0 4px 14px -2px rgba(0, 0, 0, 0.06), 0 2px 6px -1px rgba(0, 0, 0, 0.04);
+  transform: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
+  transition: transform 0.20s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.20s ease,
+              border-color 0.15s ease,
+              background-color 0.15s ease;
+}
+
+.ios-spring-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px -4px rgba(0, 0, 0, 0.10),
+              0 6px 14px -2px rgba(0, 0, 0, 0.06);
+}
+
+.ios-spring-card:active {
+  transform: translateY(0) scale(0.99);
+  box-shadow: 0 4px 10px -2px rgba(0, 0, 0, 0.08);
+  transition: transform 0.07s ease;
+}
+
+/* 3.1 Modern Elevation Utilities (سایه‌های مشخص و مدرن بدون بوردرهای نازک بیرنگ) */
+.modern-panel {
+  border: none !important;
+  box-shadow: 0 16px 38px -4px rgba(0, 0, 0, 0.14), 0 6px 16px -2px rgba(0, 0, 0, 0.10) !important;
+}
+
+.modern-card-elevated {
+  border: none !important;
+  box-shadow: 0 12px 28px -4px rgba(0, 0, 0, 0.12), 0 4px 10px -1px rgba(0, 0, 0, 0.14) !important;
+}
+
+.modern-card-elevated-hover {
+  border: none !important;
+  box-shadow: 0 10px 24px -3px rgba(0, 0, 0, 0.11), 0 3px 8px -1px rgba(0, 0, 0, 0.12) !important;
+  transition: box-shadow 0.22s ease, transform 0.18s ease;
+}
+
+.modern-card-elevated-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 42px -4px rgba(0, 0, 0, 0.18), 0 8px 18px -2px rgba(0, 0, 0, 0.12) !important;
+}
+
+/* 4. Origin Extend & Collapse System (اکستند شدن پنجره و پاپ‌اور با جهش فنری مستقیم از خود دکمه) */
+.ios-popover-anchor {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+  pointer-events: none;
+}
+
+.ios-popover-bubble {
+  transform-origin: bottom center;
+  backface-visibility: hidden;
+  max-width: calc(100vw - 24px) !important;
+  transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1),
+              opacity 0.22s ease,
+              visibility 0.32s ease;
+}
+
+.ios-popover-bubble-open {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: translateY(0) scale(1) translateZ(0) !important;
+  will-change: transform, opacity;
+  pointer-events: auto !important;
+}
+
+.ios-popover-bubble-closed {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  transform: translateY(20px) scale(0.16) translateZ(0) !important;
+  pointer-events: none !important;
+  transition: transform 0.20s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 0.16s ease,
+              visibility 0.20s ease !important;
+}
+
+/* Dynamic Capsule Position Adaptations for Popovers */
+.capsule-top .ios-popover-anchor {
+  bottom: auto;
+  top: calc(100% + 12px);
+}
+.capsule-top .ios-popover-bubble {
+  transform-origin: top center;
+}
+.capsule-top .ios-popover-bubble-closed {
+  transform: translateY(-20px) scale(0.16) !important;
+}
+
+.capsule-right .ios-popover-anchor {
+  left: auto;
+  right: 0;
+  transform: none;
+}
+.capsule-right .ios-popover-bubble {
+  transform-origin: bottom right;
+}
+.capsule-top.capsule-right .ios-popover-bubble {
+  transform-origin: top right;
+}
+
+.capsule-left .ios-popover-anchor {
+  left: 0;
+  transform: none;
+}
+.capsule-left .ios-popover-bubble {
+  transform-origin: bottom left;
+}
+.capsule-top.capsule-left .ios-popover-bubble {
+  transform-origin: top left;
+}
+
+/* Vertical Right Capsule (Anchor popovers to the left of the button) */
+.capsule-vertical-right .ios-popover-anchor {
+  position: absolute;
+  top: 50%;
+  bottom: auto;
+  right: calc(100% + 12px);
+  left: auto;
+  transform: translateY(-50%);
+  z-index: 50;
+  pointer-events: none;
+}
+.capsule-vertical-right .ios-popover-bubble {
+  transform-origin: center right;
+  max-height: min(85vh, 600px);
+  overflow-y: auto;
+}
+.capsule-vertical-right .ios-popover-bubble-closed {
+  transform: translateX(20px) scale(0.16) !important;
+}
+
+/* Vertical Left Capsule (Anchor popovers to the right of the button) */
+.capsule-vertical-left .ios-popover-anchor {
+  position: absolute;
+  top: 50%;
+  bottom: auto;
+  left: calc(100% + 12px);
+  right: auto;
+  transform: translateY(-50%);
+  z-index: 50;
+  pointer-events: none;
+}
+.capsule-vertical-left .ios-popover-bubble {
+  transform-origin: center left;
+  max-height: min(85vh, 600px);
+  overflow-y: auto;
+}
+.capsule-vertical-left .ios-popover-bubble-closed {
+  transform: translateX(-20px) scale(0.16) !important;
+}
+
+/* Downward Dropdown Popover (برای منوهای کشویی زیر دکمه‌ها با انیمیشن جهش ژله‌ای اپل) */
+.ios-popover-dropdown {
+  transform-origin: top right;
+  backface-visibility: hidden;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+              opacity 0.22s ease,
+              visibility 0.3s ease;
+}
+.ios-popover-dropdown-open {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: translateY(0) scale(1) !important;
+  will-change: transform, opacity;
+  pointer-events: auto !important;
+}
+.ios-popover-dropdown-closed {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  transform: translateY(-14px) scale(0.90) !important;
+  pointer-events: none !important;
+}
+
+/* Legacy & Custom Origin Extend Classes */
+.ios-origin-extend {
+  transform-origin: bottom center;
+  backface-visibility: hidden;
+  transition: transform 0.3s cubic-bezier(0.34, 1.42, 0.64, 1),
+              opacity 0.22s ease,
+              visibility 0.3s ease;
+}
+
+.ios-popover-open {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: translateY(0) scale(1) !important;
+  pointer-events: auto !important;
+}
+
+.ios-popover-closed {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  transform: translateY(20px) scale(0.16) !important;
+  pointer-events: none !important;
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 0.16s ease,
+              visibility 0.2s ease !important;
+}
+
+.ios-popover-closed-top {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  transform: translateY(-20px) scale(0.16) !important;
+  pointer-events: none !important;
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 0.16s ease,
+              visibility 0.2s ease !important;
+}
+
+/* ==========================================================================
+   Apple Capsule Tool Settings Popover Physics (الگوی مرجع یکپارچه برای تمامی انیمیشن‌ها)
+   فوق‌العاده زیبا، بسیار روان، سبک، سریع و کاملاً فنری و ژله‌ای بدون کوچک‌ترین لگ یا تاخیر
+   ========================================================================== */
+
+/* 5. Keyframes based on Capsule Tool Settings Popover with Apple Spring & Jelly Physics (ورود جهشی ژله‌ای و فنری سبک و روان) */
+@keyframes ios-capsule-jelly-appear {
+  0% {
+    opacity: 0;
+    transform: scale3d(0.72, 0.72, 1) translateY(16px) translateZ(0);
+  }
+  52% {
+    opacity: 1;
+    transform: scale3d(1.055, 1.055, 1) translateY(-3px) translateZ(0);
+  }
+  76% {
+    transform: scale3d(0.984, 0.984, 1) translateY(1px) translateZ(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale3d(1, 1, 1) translateY(0) translateZ(0);
+  }
+}
+
+/* برای پنجره راست‌کلیک، منوهای کشویی، کارت‌های شناور، اعلان‌ها و پاپ‌اورها */
+.animate-ios-jelly,
+.animate-ios-capsule,
+.animate-ios-popover-open {
+  animation: ios-capsule-jelly-appear 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  will-change: transform, opacity;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* برای پنجره‌های مودال و بزرگ (دقیقاً با همان فیزیک فنری و ژله‌ای تنظیمات کپسول با بازشدن روان) */
+@keyframes ios-modal-jelly-appear {
+  0% {
+    opacity: 0;
+    transform: scale3d(0.82, 0.82, 1) translateY(22px) translateZ(0);
+  }
+  54% {
+    opacity: 1;
+    transform: scale3d(1.036, 1.036, 1) translateY(-4px) translateZ(0);
+  }
+  78% {
+    transform: scale3d(0.99, 0.99, 1) translateY(1px) translateZ(0);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-ios-modal {
+  animation: ios-modal-jelly-appear 0.22s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
+}
+
+/* برای اکستند شدن کارت‌های یادداشت (باز شدن فنری و ژله‌ای مشابه تنظیمات ابزار) */
+@keyframes ios-card-jelly-expand {
+  0% {
+    opacity: 0;
+    transform: scale3d(0.92, 0.92, 1) translateY(-8px) translateZ(0);
+  }
+  55% {
+    opacity: 1;
+    transform: scale3d(1.03, 1.03, 1) translateY(2px) translateZ(0);
+  }
+  78% {
+    transform: scale3d(0.992, 0.992, 1) translateY(0) translateZ(0);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-ios-card-expand {
+  animation: ios-card-jelly-expand 0.20s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
+}
+
+/* Sharp Subpixel Rendering for Sticky Note Paper Boxes */
+.sticky-paper-box {
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
+  text-rendering: optimizeLegibility;
+  transform: none;
+}
+
+/* Analytics Entrance Cascade (بالا آمدن روان و پلکانی کارت‌ها، نمودارها و داده‌های تحلیل عملکرد) */
+@keyframes analytics-rise-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes analytics-bar-rise {
+  0% {
+    opacity: 0;
+    transform: scaleY(0.05) translateZ(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleY(1) translateZ(0);
+  }
+}
+
+@keyframes analytics-fill-x {
+  0% {
+    opacity: 0.35;
+    transform: scaleX(0) translateZ(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleX(1) translateZ(0);
+  }
+}
+
+.analytics-rise-in {
+  animation: analytics-rise-in 0.46s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+.analytics-bar-rise {
+  transform-origin: bottom center;
+  animation: analytics-bar-rise 0.56s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+.analytics-fill-x {
+  transform-origin: right center;
+  animation: analytics-fill-x 0.58s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .analytics-rise-in,
+  .analytics-bar-rise,
+  .analytics-fill-x {
+    animation: none !important;
+  }
+}
+
+/* Safe Layout Containment for uniform scrolling lists */
+.task-card-contain {
+  contain: layout style;
+}
+
+.sticky-card-contain {
+  contain: layout style paint;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 200px;
+}
+
+/* Performance / Zero-Effects Mode (حالت بهینه: حذف کامل انیمیشن و افکت‌های سنگین همراه با تفکیک واضح قالب‌ها بدون هزینه پردازشی) */
+html.eco-mode,
+html.eco-mode * {
+  scroll-behavior: auto !important;
+  text-rendering: optimizeSpeed !important;
+}
+
+html.eco-mode *:not(.animate-spin),
+html.eco-mode *::before,
+html.eco-mode *::after {
+  animation: none !important;
+  transition: none !important;
+  will-change: auto !important;
+}
+
+html.eco-mode [class*="backdrop-blur"] {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html.eco-mode:not(.dark) .bg-white\/95,
+html.eco-mode:not(.dark) .bg-white\/90 {
+  background-color: #ffffff !important;
+}
+
+html.dark.eco-mode .bg-white\/95:not([class*="dark:bg-"]),
+html.dark.eco-mode .bg-white\/90:not([class*="dark:bg-"]) {
+  background-color: #171717 !important;
+}
+
+html.eco-mode:not(.dark) .bg-neutral-100\/80,
+html.eco-mode:not(.dark) .bg-neutral-100\/90 {
+  background-color: #ececef !important;
+}
+
+html.dark.eco-mode .bg-neutral-100\/80:not([class*="dark:bg-"]),
+html.dark.eco-mode .bg-neutral-100\/90:not([class*="dark:bg-"]) {
+  background-color: #262626 !important;
+}
+
+html.eco-mode .ios-spring-btn:hover:not(:disabled),
+html.eco-mode .ios-spring-btn:active:not(:disabled),
+html.eco-mode .ios-spring-tool:hover:not(:disabled),
+html.eco-mode .ios-spring-tool:active:not(:disabled),
+html.eco-mode .ios-spring-card:hover,
+html.eco-mode .ios-spring-card:active,
+html.eco-mode .modern-card-elevated-hover:hover {
+  transform: none !important;
+}
+
+/* Crisp 0-blur borders & flat depth edges (zero GPU blur cost, clear visual separation) */
+html.eco-mode:not(.dark) .ios-spring-btn:not([class*="ring-"]):not(.shadow-none),
+html.eco-mode:not(.dark) .ios-spring-tool:not([class*="ring-"]):not(.shadow-none),
+html.eco-mode:not(.dark) .shadow-2xs:not([class*="ring-"]),
+html.eco-mode:not(.dark) .shadow-xs:not([class*="ring-"]) {
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12) !important;
+}
+
+html.dark.eco-mode .ios-spring-btn:not([class*="ring-"]):not(.shadow-none),
+html.dark.eco-mode .ios-spring-tool:not([class*="ring-"]):not(.shadow-none),
+html.dark.eco-mode .shadow-2xs:not([class*="ring-"]),
+html.dark.eco-mode .shadow-xs:not([class*="ring-"]) {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12) !important;
+}
+
+html.eco-mode:not(.dark) .ios-spring-card:not([class*="ring-"]):not(.shadow-none),
+html.eco-mode:not(.dark) .modern-card-elevated:not([class*="ring-"]),
+html.eco-mode:not(.dark) .modern-card-elevated-hover:not([class*="ring-"]),
+html.eco-mode:not(.dark) .shadow-sm:not([class*="ring-"]),
+html.eco-mode:not(.dark) .shadow-md:not([class*="ring-"]) {
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.13), 0 2px 0 0 rgba(0, 0, 0, 0.05) !important;
+}
+
+html.dark.eco-mode .ios-spring-card:not([class*="ring-"]):not(.shadow-none),
+html.dark.eco-mode .modern-card-elevated:not([class*="ring-"]),
+html.dark.eco-mode .modern-card-elevated-hover:not([class*="ring-"]),
+html.dark.eco-mode .shadow-sm:not([class*="ring-"]),
+html.dark.eco-mode .shadow-md:not([class*="ring-"]) {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 2px 0 0 rgba(0, 0, 0, 0.35) !important;
+}
+
+html.eco-mode:not(.dark) .modern-panel:not([class*="ring-"]),
+html.eco-mode:not(.dark) .shadow-lg:not([class*="ring-"]),
+html.eco-mode:not(.dark) .shadow-xl:not([class*="ring-"]),
+html.eco-mode:not(.dark) .shadow-2xl:not([class*="ring-"]),
+html.eco-mode:not(.dark) [class*="shadow-["]:not([class*="ring-"]) {
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.14), 0 3px 0 0 rgba(0, 0, 0, 0.06) !important;
+}
+
+html.dark.eco-mode .modern-panel:not([class*="ring-"]),
+html.dark.eco-mode .shadow-lg:not([class*="ring-"]),
+html.dark.eco-mode .shadow-xl:not([class*="ring-"]),
+html.dark.eco-mode .shadow-2xl:not([class*="ring-"]),
+html.dark.eco-mode [class*="shadow-["]:not([class*="ring-"]) {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14), 0 3px 0 0 rgba(0, 0, 0, 0.4) !important;
+}
+
+html.eco-mode .ios-spring-btn.bg-neutral-900:not([class*="ring-"]),
+html.eco-mode .ios-spring-btn[class*="bg-neutral-900"]:not([class*="ring-"]),
+html.eco-mode .ios-spring-btn.bg-black:not([class*="ring-"]),
+html.eco-mode .ios-spring-card.bg-neutral-900:not([class*="ring-"]) {
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35), 0 2px 0 0 rgba(0, 0, 0, 0.12) !important;
+}
+
+html.eco-mode:not(.dark) .divide-neutral-100\/80 > :not(:last-child),
+html.eco-mode:not(.dark) .divide-neutral-100 > :not(:last-child) {
+  border-color: #e4e4e7 !important;
+}
+
+html.dark.eco-mode .divide-neutral-100\/80 > :not(:last-child),
+html.dark.eco-mode .divide-neutral-100 > :not(:last-child) {
+  border-color: #262626 !important;
+}
+
+html.eco-mode .fixed.inset-0[class*="bg-black/"] {
+  background-color: rgba(0, 0, 0, 0.52) !important;
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .ios-spring-btn,
+  .ios-spring-tool,
+  .ios-spring-card,
+  .ios-origin-extend,
+  .ios-origin-extend-top,
+  .animate-ios-jelly,
+  .animate-ios-modal {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* 6. Universal Minimal Apple Slider (مینیمال، هماهنگ و بدون بیرون‌زدگی ناموزون) */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  outline: none;
+  cursor: pointer;
+  border-radius: 9999px;
+  touch-action: none;
+}
+
+/* WebKit (Chrome, Safari, iOS, Edge) */
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25), 0 0 1px rgba(0, 0, 0, 0.15);
+  cursor: grab;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  transform: translateZ(0);
+}
+
+input[type="range"]:active::-webkit-slider-thumb {
+  transform: scale(1.1);
+  cursor: grabbing;
+}
+
+/* Firefox */
+input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25), 0 0 1px rgba(0, 0, 0, 0.15);
+  cursor: grab;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  transition: transform 0.15s ease;
+}
+
+input[type="range"]:active::-moz-range-thumb {
+  transform: scale(1.1);
+  cursor: grabbing;
+}
+
+/* Guaranteed Hand Tool & Panning Cursors for PDF reading canvas (Embedded SVG Data URI for 100% offline & packaged app resilience) */
+.hand-tool-container,
+.hand-tool-container canvas,
+.hand-tool-container .pdf-page-container {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 512 512'%3E%3Cpath d='M288 32c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 208c0 8.8-7.2 16-16 16s-16-7.2-16-16l0-176c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 272c0 1.5 0 3.1 .1 4.6L67.6 283c-16-15.2-41.3-14.6-56.6 1.4s-14.6 41.3 1.4 56.6L124.8 448c43.1 41.1 100.4 64 160 64l19.2 0c97.2 0 176-78.8 176-176l0-208c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 112c0 8.8-7.2 16-16 16s-16-7.2-16-16l0-176c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 272c0 1.5 0 3.1 .1 4.6L67.6 283c-16-15.2-41.3-14.6-56.6 1.4s-14.6 41.3 1.4 56.6L124.8 448c43.1 41.1 100.4 64 160 64l19.2 0c97.2 0 176-78.8 176-176l0-208c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 112c0 8.8-7.2 16-16 16s-16-7.2-16-16l0-176c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 176c0 8.8-7.2 16-16 16s-16-7.2-16-16l0-208z' fill='rgba(0,0,0,0.25)' transform='translate(10, 14)'/%3E%3Cpath d='M288 32c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 208c0 8.8-7.2 16-16 16s-16-7.2-16-16l0-176c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 272c0 1.5 0 3.1 .1 4.6L67.6 283c-16-15.2-41.3-14.6-56.6 1.4s-14.6 41.3 1.4 56.6L124.8 448c43.1 41.1 100.4 64 160 64l19.2 0c97.2 0 176-78.8 176-176l0-208c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 112c0 8.8-7.2 16-16 16s-16-7.2-16-16l0-176c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 176c0 8.8-7.2 16-16 16s-16-7.2-16-16l0-208z' fill='%23FFFFFF' stroke='%2318181B' stroke-width='34' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E") 10 10, grab !important;
+}
+
+body.hand-tool-panning,
+body.hand-tool-panning *,
+.hand-tool-container.is-panning,
+.hand-tool-container.is-panning * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 512 512'%3E%3Cpath d='M192 0c17.7 0 32 14.3 32 32l0 112-64 0 0-112c0-17.7 14.3-32 32-32zM64 64c0-17.7 14.3-32 32-32s32 14.3 32 32l0 80-64 0 0-80zm192 0c0-17.7 14.3-32 32-32s32 14.3 32 32l0 96c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-96zm96 64c0-17.7 14.3-32 32-32s32 14.3 32 32l0 64c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-64zm-96 88l0-.6c9.4 5.4 20.3 8.6 32 8.6c13.2 0 25.4-4 35.6-10.8c8.7 24.9 32.5 42.8 60.4 42.8c11.7 0 22.6-3.1 32-8.6l0 8.6c0 52.3-25.1 98.8-64 128l0 96c0 17.7-14.3 32-32 32l-160 0c-17.7 0-32-14.3-32-32l0-78.4c-17.3-7.9-33.2-18.8-46.9-32.5L69.5 357.5C45.5 333.5 32 300.9 32 267l0-27c0-35.3 28.7-64 64-64l88 0c22.1 0 40 17.9 40 40s-17.9 40-40 40l-56 0c-8.8 0-16 7.2-16 16s7.2 16 16 16l56 0c39.8 0 72-32.2 72-72z' fill='rgba(0,0,0,0.25)' transform='translate(42, 14)'/%3E%3Cg transform='translate(32, 0)'%3E%3Cpath d='M192 0c17.7 0 32 14.3 32 32l0 112-64 0 0-112c0-17.7 14.3-32 32-32zM64 64c0-17.7 14.3-32 32-32s32 14.3 32 32l0 80-64 0 0-80zm192 0c0-17.7 14.3-32 32-32s32 14.3 32 32l0 96c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-96zm96 64c0-17.7 14.3-32 32-32s32 14.3 32 32l0 64c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-64zm-96 88l0-.6c9.4 5.4 20.3 8.6 32 8.6c13.2 0 25.4-4 35.6-10.8c8.7 24.9 32.5 42.8 60.4 42.8c11.7 0 22.6-3.1 32-8.6l0 8.6c0 52.3-25.1 98.8-64 128l0 96c0 17.7-14.3 32-32 32l-160 0c-17.7 0-32-14.3-32-32l0-78.4c-17.3-7.9-33.2-18.8-46.9-32.5L69.5 357.5C45.5 333.5 32 300.9 32 267l0-27c0-35.3 28.7-64 64-64l88 0c22.1 0 40 17.9 40 40s-17.9 40-40 40l-56 0c-8.8 0-16 7.2-16 16s7.2 16 16 16l56 0c39.8 0 72-32.2 72-72z' fill='%23FFFFFF' stroke='%2318181B' stroke-width='34' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E") 10 10, grabbing !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+/* Interactive elements inside reading container always keep their natural pointer cursor */
+.hand-tool-container button,
+.hand-tool-container .cursor-pointer,
+.hand-tool-container input,
+.hand-tool-container select,
+.hand-tool-container textarea,
+.hand-tool-container [role="button"],
+.hand-tool-container a {
+  cursor: pointer !important;
+}
+
+/* Global Sleek Scrollbars across all sections (Light & Dark Mode) */
+@layer base {
+  :where(*) {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(163, 163, 163, 0.45) transparent;
+  }
+
+  :where(html.dark, html.dark *) {
+    scrollbar-color: rgba(115, 115, 115, 0.52) transparent;
+  }
+
+  :where(*)::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  :where(*)::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  :where(*)::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  :where(*)::-webkit-scrollbar-thumb {
+    background-color: rgba(163, 163, 163, 0.35);
+    border-radius: 9999px;
+  }
+
+  :where(*)::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(115, 115, 115, 0.6);
+  }
+
+  :where(html.dark, html.dark *)::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  :where(html.dark, html.dark *)::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  :where(html.dark, html.dark *)::-webkit-scrollbar-thumb {
+    background-color: rgba(115, 115, 115, 0.48);
+  }
+
+  :where(html.dark, html.dark *)::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(163, 163, 163, 0.68);
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Sleek Independent Column Scrollbars */
+.custom-column-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(163, 163, 163, 0.45) transparent;
+}
+.custom-column-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-column-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-column-scroll::-webkit-scrollbar-corner {
+  background: transparent;
+}
+.custom-column-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(163, 163, 163, 0.35);
+  border-radius: 9999px;
+}
+.custom-column-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(115, 115, 115, 0.6);
+}
+
+.dark .custom-column-scroll {
+  scrollbar-color: rgba(115, 115, 115, 0.52) transparent;
+}
+.dark .custom-column-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.dark .custom-column-scroll::-webkit-scrollbar-corner {
+  background: transparent;
+}
+.dark .custom-column-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(115, 115, 115, 0.48);
+}
+.dark .custom-column-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(163, 163, 163, 0.68);
+}
+
+/* ==========================================================================
+   Rich Note & Sticky Note Content + Clean RTL Table Rendering
+   ========================================================================== */
+.study-rich-content {
+  direction: rtl;
+  text-align: right;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.study-rich-content > *:first-child {
+  margin-top: 0;
+}
+
+.study-rich-content > *:last-child {
+  margin-bottom: 0;
+}
+
+.study-rich-content p {
+  margin: 0.35rem 0;
+}
+
+.study-rich-content h1,
+.study-rich-content h2 {
+  font-size: 1.12em;
+  font-weight: 800;
+  margin: 0.7rem 0 0.35rem;
+  line-height: 1.5;
+}
+
+.study-rich-content h3,
+.study-rich-content h4 {
+  font-size: 1.03em;
+  font-weight: 800;
+  margin: 0.6rem 0 0.3rem;
+  line-height: 1.5;
+}
+
+.study-rich-content ul {
+  list-style-type: disc;
+  padding-right: 1.35rem;
+  margin: 0.4rem 0;
+}
+
+.study-rich-content ol {
+  list-style-type: decimal;
+  padding-right: 1.35rem;
+  margin: 0.4rem 0;
+}
+
+.study-rich-content li {
+  margin: 0.2rem 0;
+}
+
+.study-rich-content blockquote {
+  border-right: 3px solid rgba(0, 0, 0, 0.22);
+  padding: 0.25rem 0.75rem 0.25rem 0;
+  margin: 0.5rem 0;
+  opacity: 0.92;
+}
+
+.study-rich-content code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  padding: 0.1rem 0.35rem;
+  border-radius: 0.375rem;
+  background-color: rgba(0, 0, 0, 0.07);
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.study-rich-content pre {
+  background-color: rgba(0, 0, 0, 0.06);
+  padding: 0.75rem;
+  border-radius: 0.75rem;
+  overflow-x: auto;
+  margin: 0.5rem 0;
+  direction: ltr;
+  text-align: left;
+  font-size: 0.85em;
+}
+
+.study-rich-content pre code {
+  background: transparent;
+  padding: 0;
+}
+
+.study-rich-content hr {
+  border: none;
+  border-top: 1px solid rgba(0, 0, 0, 0.14);
+  margin: 0.75rem 0;
+}
+
+.study-rich-content a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.study-rich-content .study-table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 0.65rem 0;
+  border-radius: 0.85rem;
+  box-shadow: 0 2px 8px -2px rgba(0, 0, 0, 0.07);
+  scrollbar-width: thin;
+}
+
+.study-rich-content table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  direction: rtl;
+  text-align: right;
+  font-size: 0.9em;
+  line-height: 1.65;
+  border-radius: 0.85rem;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.16);
+  background-color: rgba(255, 255, 255, 0.55);
+}
+
+.study-rich-content th,
+.study-rich-content td {
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.11);
+  border-left: 1px solid rgba(0, 0, 0, 0.11);
+  vertical-align: top;
+  text-align: right;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  min-width: 72px;
+}
+
+.study-rich-content th > p:first-child,
+.study-rich-content td > p:first-child {
+  margin-top: 0;
+}
+
+.study-rich-content th > p:last-child,
+.study-rich-content td > p:last-child {
+  margin-bottom: 0;
+}
+
+.study-rich-content tr > th:last-child,
+.study-rich-content tr > td:last-child {
+  border-left: none;
+}
+
+.study-rich-content tbody tr:last-child > td,
+.study-rich-content table > tr:last-child > td {
+  border-bottom: none;
+}
+
+.study-rich-content thead + tbody tr:first-child > td {
+  border-top: none;
+}
+
+.study-rich-content thead th,
+.study-rich-content th {
+  background-color: rgba(0, 0, 0, 0.075);
+  font-weight: 800;
+  color: #0a0a0a;
+}
+
+.study-rich-content tbody tr:nth-child(even) td {
+  background-color: rgba(255, 255, 255, 0.42);
+}
+
+/* Light-surface overrides for white standalone note editor & white reader modal */
+.study-rich-content-light table {
+  border-color: #e5e5e5;
+  background-color: #ffffff;
+}
+
+.study-rich-content-light th,
+.study-rich-content-light td {
+  border-color: #e5e5e5;
+}
+
+.study-rich-content-light thead th,
+.study-rich-content-light th {
+  background-color: #f5f5f5;
+  color: #171717;
+}
+
+.study-rich-content-light tbody tr:nth-child(even) td {
+  background-color: #fafafa;
+}
+
+/* Dark-surface overrides for standalone note editor & standalone note reader modal */
+.dark .study-rich-content-light {
+  color: #e5e5e5;
+}
+
+.dark .study-rich-content-light blockquote {
+  border-right-color: rgba(255, 255, 255, 0.24);
+}
+
+.dark .study-rich-content-light code {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #f5f5f5;
+}
+
+.dark .study-rich-content-light pre {
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.dark .study-rich-content-light pre code {
+  background: transparent;
+}
+
+.dark .study-rich-content-light hr {
+  border-top-color: rgba(255, 255, 255, 0.14);
+}
+
+.dark .study-rich-content-light .study-table-wrap {
+  box-shadow: 0 2px 8px -2px rgba(0, 0, 0, 0.4);
+}
+
+.dark .study-rich-content-light table {
+  border-color: #2e2e2e;
+  background-color: #171717;
+}
+
+.dark .study-rich-content-light th,
+.dark .study-rich-content-light td {
+  border-color: #2e2e2e;
+  color: #e5e5e5;
+}
+
+.dark .study-rich-content-light thead th,
+.dark .study-rich-content-light th {
+  background-color: #262626;
+  color: #f5f5f5;
+}
+
+.dark .study-rich-content-light tbody tr:nth-child(even) td {
+  background-color: #1c1c1c;
+}
+
+.dark .study-rich-content-light img {
+  border-color: #2e2e2e;
+}
+
+.dark .study-rich-content-light [color="#171717"],
+.dark .study-rich-content-light [color="#000000"],
+.dark .study-rich-content-light [color="#0a0a0a"],
+.dark .study-rich-content-light [style*="color: rgb(23, 23, 23)"],
+.dark .study-rich-content-light [style*="color:#171717"],
+.dark .study-rich-content-light [style*="color: #171717"],
+.dark .study-rich-content-light [style*="color: rgb(0, 0, 0)"],
+.dark .study-rich-content-light [style*="color:#000000"],
+.dark .study-rich-content-light [style*="color: #000000"],
+.dark .study-rich-content-light [style*="color: rgb(10, 10, 10)"] {
+  color: #e5e5e5 !important;
+}
+
+/* ==========================================================================
+   iOS (Apple Color Emoji) Inline Rendering
+   ========================================================================== */
+.ios-emoji-run {
+  display: contents;
+}
+
+img.ios-emoji {
+  display: inline-block !important;
+  width: 1.16em !important;
+  height: 1.16em !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 0.08em !important;
+  vertical-align: -0.21em !important;
+  object-fit: contain !important;
+  image-rendering: auto;
+  transform: none;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  padding: 0 !important;
+  cursor: inherit !important;
+  pointer-events: none;
+  user-select: text;
+  -webkit-user-drag: none;
+}
+
+[contenteditable="true"] img.ios-emoji {
+  pointer-events: auto;
+}
+
+img.ios-emoji:hover {
+  transform: none !important;
+}
